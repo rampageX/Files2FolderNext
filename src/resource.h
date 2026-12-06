@@ -1,0 +1,13 @@
+#define IDI_APP 1
+#define IDD_OPTIONS 100
+#define IDC_SUMMARY 101
+#define IDC_CUSTOM 102
+#define IDC_NAME 103
+#define IDC_EACH 104
+#define IDC_EXT 105
+#define IDC_DATE 106
+#define IDC_FORMAT 107
+#define IDC_HINT 108
+#define IDD_ERROR 200
+#define IDC_ERROR_TEXT 201
+#define IDC_ERROR_ICON 202

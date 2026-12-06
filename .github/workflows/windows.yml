@@ -1,0 +1,35 @@
+name: Windows build and tests
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'build.cmd'
+      - '.github/workflows/windows.yml'
+  pull_request:
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+      - name: Build native executable
+        shell: msys2 {0}
+        run: |
+          mkdir -p build dist
+          cd src
+          windres -I . app.rc -O coff -o ../build/app.res.o
+          g++ -std=c++17 -O2 -DNDEBUG -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0601 -Wall -Wextra -municode -mwindows -static -static-libgcc -static-libstdc++ main.cpp ../build/app.res.o -o ../dist/Files2FolderNext.exe -lole32 -luuid -lshell32 -ladvapi32 -lcomctl32 -luser32 -lgdi32 -ldwmapi -luxtheme
+          strip --strip-unneeded ../dist/Files2FolderNext.exe
+      - name: File operation tests
+        shell: powershell
+        run: .\tests\test.ps1 -Exe .\dist\Files2FolderNext.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Files2FolderNext-x64
+          path: dist/Files2FolderNext.exe
