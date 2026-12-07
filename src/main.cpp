@@ -109,7 +109,7 @@ static void removeReg(const S& key){LONG r=RegDeleteTreeW(HKEY_CURRENT_USER,key.
 static bool registered(){return getSetting(L"RegisteredPath",L"")==modulePath();}
 static void registration(bool install){
     S cls=S(L"Software\\Classes\\CLSID\\")+ClassId;
-    if(install){S p=modulePath();setReg(cls,nullptr,Title);setReg(cls+L"\\LocalServer32",nullptr,L"\""+p+L"\"");setReg(cls+L"\\LocalServer32",L"ServerExecutable",p);setReg(VerbKey,nullptr,L"Files 2 Folder Next");setReg(VerbKey,L"MUIVerb",L"Files 2 Folder Next");setReg(VerbKey,L"MultiSelectModel",L"Player");setReg(VerbKey,L"Icon",L"\""+p+L"\",0");setReg(S(VerbKey)+L"\\DropTarget",L"Clsid",ClassId);setReg(SettingsKey,L"RegisteredPath",p);}
+    if(install){S p=modulePath();setReg(cls,nullptr,Title);setReg(cls+L"\\LocalServer32",nullptr,L"\""+p+L"\"");setReg(cls+L"\\LocalServer32",L"ServerExecutable",p);setReg(VerbKey,nullptr,L"Files 2 Folder Next");setReg(VerbKey,L"MUIVerb",L"Files 2 Folder Next");setReg(VerbKey,L"MultiSelectModel",L"Player");setReg(VerbKey,L"Icon",p);setReg(S(VerbKey)+L"\\DropTarget",L"Clsid",ClassId);setReg(SettingsKey,L"RegisteredPath",p);}
     else{removeReg(VerbKey);removeReg(cls);HKEY h=nullptr;if(RegOpenKeyExW(HKEY_CURRENT_USER,SettingsKey,0,KEY_SET_VALUE,&h)==ERROR_SUCCESS){RegDeleteValueW(h,L"RegisteredPath");RegCloseKey(h);}}
     SHChangeNotify(SHCNE_ASSOCCHANGED,SHCNF_IDLIST,nullptr,nullptr);
 }
