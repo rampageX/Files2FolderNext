@@ -78,7 +78,7 @@ public static class F2FIconCheck {
             Assert ($serverReg.GetValue('') -ceq ('"' + $Exe + '"')) 'LocalServer32: quoted EXE only, COM appends -Embedding'
             Assert ($serverReg.GetValue('ServerExecutable') -ceq $Exe) 'ServerExecutable: unquoted absolute path'
             $registeredIcon=(Get-ItemProperty -LiteralPath $key -Name Icon).Icon
-            Assert ($registeredIcon -ceq ('"' + $Exe + '",0')) 'Shell menu icon registration'
+            Assert ($registeredIcon -ceq $Exe) 'Shell menu icon registration uses plain EXE path'
             # A legacy registration produced two embedding switches. The server must enter its
             # message loop instead of treating either switch as a filesystem path.
             # This is a process smoke check; the real COM activation below tests actual movement.
