@@ -1,4 +1,4 @@
-# Files2FolderNext 0.1.4 — Refined dialog appearance
+# Files2FolderNext 0.1.5 — Shell menu icon compatibility
 
 An independent native Win32/C++17 rewrite of the behavior described in the supplied Files 2 Folder 1.1.7 help and changelog. No original program code or artwork is included. The application icon is supplied by the user and embedded in the executable. This is a source preview, not a compiled or Windows-validated release.
 
@@ -13,6 +13,11 @@ pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
 ```
 
 Then run `build.cmd` from Explorer or CMD. It detects `D:\msys64`, `C:\msys64`, `MSYS2_ROOT`, or a compiler on PATH. Output: `dist\Files2FolderNext.exe`. The `g++` on PATH must be a native MinGW-w64 compiler, not a POSIX Cygwin/MSYS compiler. Alternatively put the project into a GitHub repository and run the included Windows CI workflow (not run at packaging time).
+
+## Changes in 0.1.5
+
+- Register the context menu icon using the unquoted executable path without an icon index, improving compatibility with third-party file managers.
+- After updating, run `Files2FolderNext.exe -s` to refresh the registered icon.
 
 ## Changes in 0.1.4
 

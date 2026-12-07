@@ -4,8 +4,8 @@ IDI_APP ICON "app.ico"
 1 RT_MANIFEST "app.manifest"
 
 1 VERSIONINFO
- FILEVERSION 0,1,4,0
- PRODUCTVERSION 0,1,4,0
+ FILEVERSION 0,1,5,0
+ PRODUCTVERSION 0,1,5,0
  FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
  FILEFLAGS 0x0L
  FILEOS VOS_NT_WINDOWS32
@@ -18,11 +18,11 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Files2FolderNext Project\0"
             VALUE "FileDescription", "Files 2 Folder Next - Move files into folders\0"
-            VALUE "FileVersion", "0.1.4.0\0"
+            VALUE "FileVersion", "0.1.5.0\0"
             VALUE "InternalName", "Files2FolderNext\0"
             VALUE "OriginalFilename", "Files2FolderNext.exe\0"
             VALUE "ProductName", "Files2FolderNext\0"
-            VALUE "ProductVersion", "0.1.4.0\0"
+            VALUE "ProductVersion", "0.1.5.0\0"
         END
     END
     BLOCK "VarFileInfo"
@@ -32,7 +32,7 @@ BEGIN
 END
 IDD_OPTIONS DIALOGEX 0, 0, 252, 151
 STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
-CAPTION "Files 2 Folder Next v0.1.4"
+CAPTION "Files 2 Folder Next v0.1.5"
 FONT 9, "Segoe UI"
 BEGIN
     LTEXT "", IDC_SUMMARY, 10, 9, 232, 12

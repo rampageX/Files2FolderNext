@@ -19,7 +19,7 @@ function Put([string]$Path,[string]$Content='test'){[IO.File]::WriteAllText($Pat
 function Exists([string]$Path){return [IO.File]::Exists($Path)}
 try {
     $vi=[Diagnostics.FileVersionInfo]::GetVersionInfo($Exe)
-    Assert ($vi.FileVersion -eq '0.1.4.0' -and $vi.ProductVersion -eq '0.1.4.0' -and $vi.ProductName -eq 'Files2FolderNext' -and $vi.OriginalFilename -eq 'Files2FolderNext.exe' -and $vi.CompanyName -eq 'Files2FolderNext Project' -and $vi.FileDescription -eq 'Files 2 Folder Next - Move files into folders') 'EXE version metadata'
+    Assert ($vi.FileVersion -eq '0.1.5.0' -and $vi.ProductVersion -eq '0.1.5.0' -and $vi.ProductName -eq 'Files2FolderNext' -and $vi.OriginalFilename -eq 'Files2FolderNext.exe' -and $vi.CompanyName -eq 'Files2FolderNext Project' -and $vi.FileDescription -eq 'Files 2 Folder Next - Move files into folders') 'EXE version metadata'
     Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
