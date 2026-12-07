@@ -24,17 +24,49 @@ try {
 using System;
 using System.Runtime.InteropServices;
 public static class F2FIconCheck {
+    // Each output is a pointer to one HICON, or NULL for the unused size.
+    [DllImport("shell32.dll", EntryPoint="ExtractIconExW", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)]
+    private static extern uint ExtractLarge(string file, int index, out IntPtr large, IntPtr small, uint count);
+    [DllImport("shell32.dll", EntryPoint="ExtractIconExW", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)]
+    private static extern uint ExtractSmall(string file, int index, IntPtr large, out IntPtr small, uint count);
+    [DllImport("user32.dll", ExactSpelling=true)]
+    private static extern bool DestroyIcon(IntPtr icon);
+
+
     [DllImport("shell32.dll", CharSet=CharSet.Unicode, ExactSpelling=true)]
-    public static extern uint ExtractIconExW(string file, int index, IntPtr[] large, IntPtr[] small, uint count);
-    [DllImport("user32.dll")] public static extern bool DestroyIcon(IntPtr icon);
+    private static extern uint ExtractIconExW(string file, int index, IntPtr[] large, IntPtr[] small, uint count);
+    public static string DiagnoseOriginalCall(string file) {
+        IntPtr[] large = new IntPtr[1], small = new IntPtr[1];
+        try {
+            uint count = ExtractIconExW(file, 0, large, small, 1);
+            return String.Format("Original combined check: count={0}, large={1}, small={2}",
+                count, large[0] != IntPtr.Zero, small[0] != IntPtr.Zero);
+        } finally {
+            if (large[0] != IntPtr.Zero) DestroyIcon(large[0]);
+            if (small[0] != IntPtr.Zero && small[0] != large[0]) DestroyIcon(small[0]);
+        }
+    }
+
+    public static bool Check(string file, bool large, out string detail) {
+        IntPtr icon = IntPtr.Zero;
+        try {
+            uint count = large ? ExtractLarge(file, 0, out icon, IntPtr.Zero, 1)
+                               : ExtractSmall(file, 0, IntPtr.Zero, out icon, 1);
+            int error = count == uint.MaxValue ? Marshal.GetLastWin32Error() : 0;
+            detail = String.Format("count={0}, handle returned={1}", count, icon != IntPtr.Zero);
+            if (count == uint.MaxValue) detail += ", Win32 error=" + error;
+            return count == 1 && icon != IntPtr.Zero;
+        } finally {
+            if (icon != IntPtr.Zero) DestroyIcon(icon);
+        }
+    }
 }
 '@
-    $large=[IntPtr[]]@([IntPtr]::Zero); $small=[IntPtr[]]@([IntPtr]::Zero)
-    try {
-        $count=[F2FIconCheck]::ExtractIconExW($Exe,0,$large,$small,1)
-        Assert ($count -eq 1 -and $large[0] -ne [IntPtr]::Zero -and $small[0] -ne [IntPtr]::Zero) 'Embedded executable icon'
-    } finally {
-        foreach($handle in @($large[0],$small[0])){if($handle -ne [IntPtr]::Zero){[void][F2FIconCheck]::DestroyIcon($handle)}}
+    Write-Host ([F2FIconCheck]::DiagnoseOriginalCall($Exe))
+    foreach($size in @('large','small')) {
+        $detail=''
+        $ok=[F2FIconCheck]::Check($Exe,($size -eq 'large'),[ref]$detail)
+        Assert $ok "Embedded executable icon (${size}: $detail)"
     }
     $d=New-Case 'Unicode'
     $names=@('中文™ ᵀᴹ 😁 ( ＾∀＾ ) & % ! ^.mkv','日本語 한글 العربية русский café é.txt','multi.part.name.mp4','[括号] # $ + ; =.zip')
