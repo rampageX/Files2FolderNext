@@ -33,3 +33,26 @@ jobs:
         with:
           name: Files2FolderNext-x64
           path: dist/Files2FolderNext.exe
+
+  publish-v015:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'release: v0.1.5'
+    needs: windows-x64
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Files2FolderNext-x64
+          path: dist
+      - name: Publish v0.1.5
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: |
+          $exe = Get-Item -LiteralPath dist/Files2FolderNext.exe
+          if ($exe.VersionInfo.FileVersion -ne '0.1.5.0') { throw 'Unexpected executable version' }
+          gh release create v0.1.5 $exe.FullName --target $env:RELEASE_COMMIT --title 'Files2FolderNext v0.1.5' --notes 'Fix context menu icon compatibility with third-party file managers. Register the Icon value as the plain executable path, without quotes or an icon index. Run Files2FolderNext.exe -s after updating.'
+          if ($LASTEXITCODE -ne 0) { throw 'Release creation failed' }
